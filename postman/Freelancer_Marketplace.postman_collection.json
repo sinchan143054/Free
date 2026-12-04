@@ -1,0 +1,220 @@
+{
+  "info": {
+    "name": "Freelancer Marketplace API",
+    "description": "Complete REST API collection for the Next-Generation Freelancer Marketplace.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "projectId", "value": "" },
+    { "key": "proposalId", "value": "" },
+    { "key": "serviceId", "value": "" },
+    { "key": "conversationId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health & Categories",
+      "item": [
+        { "name": "Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+        { "name": "List 30+ Categories", "request": { "method": "GET", "url": "{{baseUrl}}/categories" } },
+        {
+          "name": "Get Category by Slug (Protected)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/categories/data-analytics"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register Client",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Client\",\n  \"email\": \"client.postman@example.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"client\",\n  \"termsAccepted\": true\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"client@freelancer.dev\",\n  \"password\": \"Demo@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"client@freelancer.dev\"\n}" },
+            "url": "{{baseUrl}}/auth/forgot-password"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects & Milestones",
+      "item": [
+        { "name": "Explore Projects", "request": { "method": "GET", "url": "{{baseUrl}}/projects?status=Open" } },
+        {
+          "name": "Create Project (Client)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Executive BI Dashboard\",\n  \"description\": \"Build an executive SQL and Power BI dashboard with weekly KPIs.\",\n  \"category\": \"Data Analytics\",\n  \"requiredSkills\": [\"SQL\", \"Power BI\"],\n  \"budget\": 1800,\n  \"paymentModel\": \"fixed\",\n  \"experienceLevel\": \"expert\",\n  \"duration\": \"2 weeks\",\n  \"deadline\": \"2027-02-01\"\n}"
+            },
+            "url": "{{baseUrl}}/projects"
+          }
+        },
+        {
+          "name": "Get Project Matches (Client)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/projects/{{projectId}}/matches"
+          }
+        },
+        {
+          "name": "Confirm Contract (Client)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/projects/{{projectId}}/confirm-contract"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Proposals",
+      "item": [
+        {
+          "name": "Submit Proposal (Freelancer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"coverLetter\": \"I have 5 years of SQL and Power BI experience and can deliver this in two milestones.\",\n  \"proposedBudget\": 1700,\n  \"estimatedDuration\": \"2 weeks\"\n}"
+            },
+            "url": "{{baseUrl}}/proposals"
+          }
+        },
+        {
+          "name": "Get Received Proposals (Client)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/proposals/received"
+          }
+        },
+        {
+          "name": "Accept Proposal (Client)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"accepted\"\n}" },
+            "url": "{{baseUrl}}/proposals/{{proposalId}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "item": [
+        { "name": "Browse Services", "request": { "method": "GET", "url": "{{baseUrl}}/services" } },
+        {
+          "name": "Get My Services (Freelancer)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/services/mine"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Messaging & Notifications",
+      "item": [
+        {
+          "name": "List Conversations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/messages/conversations"
+          }
+        },
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/notifications"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payments, Assistant & Admin",
+      "item": [
+        {
+          "name": "Payment Summary & Ledger",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/payments/summary"
+          }
+        },
+        {
+          "name": "Marketplace Assistant Chat",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"message\": \"How do milestones work?\"\n}" },
+            "url": "{{baseUrl}}/assistant/chat"
+          }
+        },
+        {
+          "name": "Admin Overview (Admin Only)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/overview"
+          }
+        }
+      ]
+    }
+  ]
+}

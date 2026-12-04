@@ -1,0 +1,13 @@
+{
+  "name": "freelancer-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Freelancer – Full-Stack MERN Freelancing Marketplace",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "test:backend": "npm --prefix backend test",
+    "build:frontend": "npm --prefix frontend run build"
+  }
+}
