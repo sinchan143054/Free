@@ -7,7 +7,7 @@ services:
     rootDir: backend
     buildCommand: npm install
     startCommand: npm start
-    envVars:
+         envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
@@ -19,4 +19,6 @@ services:
       - key: CLIENT_URL
         sync: false
       - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GROQ_API_KEY
         sync: false
